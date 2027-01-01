@@ -190,25 +190,21 @@ function validUrl(u) {
 }
 
 
-/* Result ke Download button ke neeche wahi banner + bada poster ad code */
-function showResultAds(box) {
+/* Result ke Download button ke neeche banner + bada poster ad */
+function loadBannerAd(box, key, width, height, done) {
   const slot = document.createElement("div");
   slot.className = "ad-slot";
   box.appendChild(slot);
-  const mobile = window.innerWidth < 760;
-  window.atOptions = {
-    'key': mobile ? 'b8bf60e77a0ec01808895a049f82e71b' : 'b9cd4ebe73db2644495fa9093ada23ad',
-    'format': 'iframe',
-    'height': mobile ? 50 : 90,
-    'width': mobile ? 320 : 728,
-    'params': {}
-  };
+  window.atOptions = {'key': key, 'format': 'iframe', 'height': height, 'width': width, 'params': {}};
   const sc = document.createElement("script");
   sc.setAttribute("data-cfasync", "false");
-  sc.src = "https://bellnewyork.org/22/" + window.atOptions.key;
+  sc.src = "https://bellnewyork.org/22/" + key;
+  sc.onload = sc.onerror = () => { if (done) done(); };
   slot.appendChild(sc);
-  const native = document.getElementById("nativeSlot");
-  if (native) box.appendChild(native);
+}
+function showResultAds(box) {
+  loadBannerAd(box, '9bb522c264fd609260c6613e447de3ca', 468, 60, () =>
+    loadBannerAd(box, '23d770e3cf445a14bc832c6cea68adb1', 300, 250));
 }
 
 document.getElementById("go").onclick = async () => {
