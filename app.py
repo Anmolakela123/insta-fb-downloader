@@ -1,6 +1,6 @@
 """
-Insta FB Downloader - Backend API
-Sirf PUBLIC Instagram / Facebook content ke liye.
+All Downloader - Backend API
+Sirf PUBLIC Instagram / Facebook / YouTube / Pinterest content ke liye.
 Private account, private story, ya login bypass isme NAHI hai.
 Sirf apna content ya permission wala content download karein.
 """
@@ -23,6 +23,10 @@ ALLOWED_HOSTS = {
     "instagram.com", "www.instagram.com",
     "facebook.com", "www.facebook.com", "m.facebook.com",
     "fb.watch", "www.fb.watch",
+    "youtube.com", "www.youtube.com", "m.youtube.com",
+    "youtu.be", "www.youtu.be",
+    "pinterest.com", "www.pinterest.com", "in.pinterest.com",
+    "pin.it", "www.pin.it",
 }
 
 # Simple rate limit: ek IP se 30 request / ghanta
@@ -37,7 +41,13 @@ def rate_limited(ip):
     return False
 
 def platform_of(host):
-    return "instagram" if "instagram" in host else "facebook"
+    if "instagram" in host:
+        return "instagram"
+    if "youtube" in host or "youtu.be" in host:
+        return "youtube"
+    if "pinterest" in host or "pin.it" in host:
+        return "pinterest"
+    return "facebook"
 
 @app.get("/")
 def home():
@@ -60,7 +70,7 @@ def download():
     parsed = urlparse(url)
     host = (parsed.hostname or "").lower()
     if parsed.scheme != "https" or host not in ALLOWED_HOSTS:
-        return jsonify(error="Sirf Instagram ya Facebook ka sahi public link chalega."), 400
+        return jsonify(error="Sirf Instagram, Facebook, YouTube ya Pinterest ka sahi public link chalega."), 400
 
     opts = {
         "quiet": True,
