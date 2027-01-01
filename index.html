@@ -84,6 +84,49 @@ transition:transform .15s}
 .f3{background:linear-gradient(145deg,#ff3b30,#b31217)}
 .f4{background:linear-gradient(145deg,#e60023,#8e0e2e)}
 footer{text-align:center;color:#fff;font-size:13px;margin-top:26px;opacity:.92;line-height:1.6}
+
+/* ---------- Poster ke andar demo video jaisi animation ---------- */
+.demo{width:86%;max-width:320px;background:rgba(255,255,255,.96);color:#14141f;border-radius:18px;
+padding:14px 14px 12px;box-shadow:0 14px 26px rgba(0,0,0,.35),inset 0 2px 0 #fff;text-align:left}
+.demo-title{font-weight:900;font-size:15px;text-align:center;margin-bottom:10px}
+.demo-chips{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.demo-chips span{font-size:11px;font-weight:800;color:#fff;padding:5px 9px;border-radius:999px;
+box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.demo-link{background:#f1f1f8;border:2px solid #e3e3ee;border-radius:10px;padding:9px 10px;
+font-size:12px;color:#444;white-space:nowrap;overflow:hidden;margin-bottom:10px}
+.demo-link::after{content:"instagram.com/reel/…";animation:demoLink 9s infinite}
+@keyframes demoLink{
+ 0%,28%{content:"instagram.com/reel/…"}
+ 33%,61%{content:"youtube.com/shorts/…"}
+ 66%,94%{content:"pinterest.com/pin/…"}
+ 100%{content:"instagram.com/reel/…"}}
+.demo-btn{text-align:center;color:#fff;font-weight:900;font-size:15px;padding:11px;border-radius:12px;
+background:linear-gradient(145deg,#ff5f8f,#e1306c);box-shadow:0 5px 0 rgba(0,0,0,.35);
+animation:demoPress 3s infinite}
+@keyframes demoPress{0%,55%,100%{transform:translateY(0)}65%,80%{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35)}}
+.demo-bar{height:10px;background:#e8e8f2;border-radius:999px;margin-top:11px;overflow:hidden}
+.demo-bar i{display:block;height:100%;width:0;border-radius:999px;
+background:linear-gradient(90deg,#22c55e,#16a34a);animation:demoFill 3s infinite}
+@keyframes demoFill{0%,60%{width:0}88%,100%{width:100%}}
+.demo-done{text-align:center;font-weight:900;font-size:13px;color:#15803d;margin-top:8px;
+opacity:0;animation:demoDone 3s infinite}
+@keyframes demoDone{0%,86%{opacity:0;transform:translateY(4px)}94%,100%{opacity:1;transform:translateY(0)}}
+
+
+/* ---------- Auto scrolling showcase strip ---------- */
+.marquee{overflow:hidden;margin:0 0 22px;border-radius:18px;background:rgba(0,0,0,.30);
+box-shadow:inset 0 2px 8px rgba(0,0,0,.45),0 10px 22px rgba(0,0,0,.25);padding:12px 0;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:12px;width:max-content;animation:marqueeMove 22s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq{flex:0 0 auto;color:#fff;font-weight:900;font-size:15px;padding:12px 20px;border-radius:14px;
+box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.5)}
+/* ---------- Floating auto-scroll button ---------- */
+#autoBtn{position:fixed;right:16px;bottom:18px;z-index:50;padding:13px 18px;font-size:14px;
+background:linear-gradient(145deg,#22c55e,#15803d)}
+
 @media(max-width:560px){.row{flex-direction:column}button.ghost{padding:13px}.face h2{font-size:28px}}
 </style>
 </head>
@@ -93,13 +136,24 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:26px;opacity:.92;l
   <!-- Top center 3D 360 poster: drag karke ghumao -->
   <div class="poster-zone">
     <div class="poster" id="poster" title="Drag karke ghumao">
-      <div class="face front"><div class="big">📥</div><h2>All Downloader</h2><p>Instagram • Facebook<br>YouTube • Pinterest</p></div>
+      <div class="face front">
+        <div class="demo">
+          <div class="demo-title">📥 All Downloader — Demo</div>
+          <div class="demo-chips"><span style="background:#c13584">Instagram</span><span style="background:#1877f2">Facebook</span><span style="background:#ff0000">YouTube</span><span style="background:#e60023">Pinterest</span></div>
+          <div class="demo-link">🔗 </div>
+          <div class="demo-btn">⬇️ Download</div>
+          <div class="demo-bar"><i></i></div>
+          <div class="demo-done">✅ Download ho gaya!</div>
+        </div>
+      </div>
       <div class="face right"><div class="big">▶️</div><h2>YouTube</h2><p>Video aur Shorts<br>Free Download</p></div>
       <div class="face back"><div class="big">🎬</div><h2>Reels &amp; Video</h2><p>HD quality me<br>ek click me download</p></div>
       <div class="face left"><div class="big">📌</div><h2>Pinterest</h2><p>Photo aur Video<br>Free Download</p></div>
     </div>
     <div class="poster-hint">👆 Poster ko drag karke 360° ghumao</div>
   </div>
+
+  <div class="marquee"><div class="marquee-track"><div class="mq" style="background:linear-gradient(145deg,#833ab4,#fd1d1d)">📸 Instagram Reels</div><div class="mq" style="background:linear-gradient(145deg,#1877f2,#0d4fa3)">👍 Facebook Video</div><div class="mq" style="background:linear-gradient(145deg,#ff3b30,#b31217)">▶️ YouTube Shorts</div><div class="mq" style="background:linear-gradient(145deg,#e60023,#8e0e2e)">📌 Pinterest Photo</div><div class="mq" style="background:linear-gradient(145deg,#f59e0b,#b45309)">⚡ Fast Download</div><div class="mq" style="background:linear-gradient(145deg,#22c55e,#15803d)">🆓 Bilkul Free</div><div class="mq" style="background:linear-gradient(145deg,#06b6d4,#0369a1)">📱 Mobile Friendly</div><div class="mq" style="background:linear-gradient(145deg,#a855f7,#6d28d9)">🎬 HD Quality</div><div class="mq" style="background:linear-gradient(145deg,#833ab4,#fd1d1d)">📸 Instagram Reels</div><div class="mq" style="background:linear-gradient(145deg,#1877f2,#0d4fa3)">👍 Facebook Video</div><div class="mq" style="background:linear-gradient(145deg,#ff3b30,#b31217)">▶️ YouTube Shorts</div><div class="mq" style="background:linear-gradient(145deg,#e60023,#8e0e2e)">📌 Pinterest Photo</div><div class="mq" style="background:linear-gradient(145deg,#f59e0b,#b45309)">⚡ Fast Download</div><div class="mq" style="background:linear-gradient(145deg,#22c55e,#15803d)">🆓 Bilkul Free</div><div class="mq" style="background:linear-gradient(145deg,#06b6d4,#0369a1)">📱 Mobile Friendly</div><div class="mq" style="background:linear-gradient(145deg,#a855f7,#6d28d9)">🎬 HD Quality</div></div></div>
 
   <div class="card">
     <h1>All Downloader</h1>
@@ -144,6 +198,7 @@ footer{text-align:center;color:#fff;font-size:13px;margin-top:26px;opacity:.92;l
 
   <footer>All Downloader — Free Tool<br>Sirf public aur permission wala content download karein.</footer>
 </div>
+<button class="btn3d" id="autoBtn">⏸️ Auto Scroll Ruko</button>
 
 <script>
 const API_BASE = "https://insta-fb-downloader-api.onrender.com";
@@ -180,6 +235,38 @@ const API_BASE = "https://insta-fb-downloader-api.onrender.com";
     requestAnimationFrame(spin);
   })();
   render();
+})();
+
+
+/* ----- Auto scrolling: poori site khud scroll hokar dikhti hai ----- */
+(function () {
+  const btn = document.getElementById("autoBtn");
+  let auto = true, dir = 1, idleTimer = null;
+  function setAuto(on) {
+    auto = on;
+    btn.textContent = on ? "⏸️ Auto Scroll Ruko" : "▶️ Auto Scroll Chalao";
+  }
+  btn.addEventListener("click", () => setAuto(!auto));
+  // User khud scroll/touch kare to auto ruk jaye, 8 second baad phir chale
+  ["wheel", "touchmove", "keydown"].forEach(ev =>
+    window.addEventListener(ev, () => {
+      if (!auto) return;
+      setAuto(false);
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => setAuto(true), 8000);
+    }, { passive: true }));
+  document.getElementById("url").addEventListener("focus", () => setAuto(false));
+  (function tour() {
+    if (auto) {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (max > 0) {
+        window.scrollBy(0, dir * 1.1);
+        if (scrollY >= max - 2) dir = -1;
+        if (scrollY <= 2) dir = 1;
+      }
+    }
+    requestAnimationFrame(tour);
+  })();
 })();
 
 /* ----- Downloader ----- */
