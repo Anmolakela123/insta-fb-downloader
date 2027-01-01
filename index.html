@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insta FB Downloader - Free Reels, Story, Image</title>
+<meta name="description" content="Instagram aur Facebook public reels, video aur image download karne ke liye free tool. Sirf apna ya permission wala content download karein.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);min-height:100vh;color:#111}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+.card{background:#fff;border-radius:20px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center}
+h1{margin:0 0 8px;font-size:32px}.sub{color:#555;margin:0 0 22px}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.tab{border:2px solid #eee;background:#fff;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700}
+.tab.active{background:#111;color:#fff;border-color:#111}
+.row{display:flex;gap:8px}input{flex:1;padding:15px;border:2px solid #e5e5e5;border-radius:12px;font-size:16px;min-width:0}
+button.primary{background:#e1306c;color:#fff;border:0;padding:15px 20px;border-radius:12px;font-weight:800;cursor:pointer;font-size:16px}
+button.ghost{background:#f3f3f3;border:0;padding:0 16px;border-radius:12px;cursor:pointer;font-weight:700}
+#result{margin-top:20px;text-align:left}
+.media{width:100%;border-radius:14px;background:#000}
+.dl{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;margin-top:12px}
+.note{font-size:13px;color:#666;margin-top:18px;line-height:1.5}
+.error{background:#fff1f2;color:#be123c;padding:14px;border-radius:12px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.feature{background:rgba(255,255,255,.95);border-radius:16px;padding:16px;text-align:center}
+@media(max-width:560px){.row{flex-direction:column}button.ghost{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>📥 Insta FB Downloader</h1>
+    <p class="sub">Instagram / Facebook ka <b>public</b> Reel, Video aur Image — Free Download</p>
+
+    <div class="tabs">
+      <button class="tab active" data-platform="instagram">Instagram</button>
+      <button class="tab" data-platform="facebook">Facebook</button>
+    </div>
+
+    <div class="row">
+      <input id="url" type="url" placeholder="Yahan Reel / Post ka link paste karo...">
+      <button class="ghost" id="paste">Paste</button>
+      <button class="primary" id="go">Download</button>
+    </div>
+
+    <div id="result"></div>
+
+    <p class="note">⚠️ Sirf apna content ya jiske liye aapke paas permission hai, wahi download karein. Private account / private story login bypass karke download nahi hoga.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature"><b>🎬 Reels</b><br><small>HD video</small></div>
+    <div class="feature"><b>🖼️ Image</b><br><small>Post photo</small></div>
+    <div class="feature"><b>📱 Mobile Friendly</b><br><small>Phone par fast</small></div>
+    <div class="feature"><b>🆓 Free</b><br><small>No login</small></div>
+  </div>
+</div>
+
+<script>
+// IMPORTANT: GitHub Pages sirf frontend hai.
+// Real download ke liye apna backend API yahan lagao, example:
+// const API_BASE = "https://your-app.onrender.com";
+const API_BASE = "";
+
+let platform = "instagram";
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    platform = btn.dataset.platform;
+  };
+});
+
+document.getElementById("paste").onclick = async () => {
+  try { document.getElementById("url").value = await navigator.clipboard.readText(); }
+  catch { alert("Clipboard permission nahi mili, link manually paste karo."); }
+};
+
+function validUrl(u) {
+  try {
+    const x = new URL(u);
+    if (platform === "instagram") return x.hostname.includes("instagram.com");
+    return x.hostname.includes("facebook.com") || x.hostname.includes("fb.watch");
+  } catch { return false; }
+}
+
+document.getElementById("go").onclick = async () => {
+  const url = document.getElementById("url").value.trim();
+  const box = document.getElementById("result");
+
+  if (!validUrl(url)) {
+    box.innerHTML = '<div class="error">Sahi ' + platform + ' link paste karo. Example: https://www.instagram.com/reel/XXXX/</div>';
+    return;
+  }
+  if (!API_BASE) {
+    box.innerHTML = '<div class="error"><b>Frontend ready hai, backend baki hai.</b><br>GitHub Pages se direct Instagram/Facebook fetch nahi hota (CORS + login block). README me diye gaye free backend ko Render par deploy karke uska URL is file me API_BASE me dalo, phir download chalega.</div>';
+    return;
+  }
+
+  box.innerHTML = "⏳ Link check ho raha hai...";
+  try {
+    const res = await fetch(API_BASE + "/api/download?url=" + encodeURIComponent(url));
+    const data = await res.json();
+    if (!res.ok || !data.url) throw new Error(data.error || "Download link nahi mila");
+    const isVideo = data.type === "video" || data.url.includes(".mp4");
+    box.innerHTML =
+      (isVideo
+        ? '<video class="media" controls src="' + data.url + '"></video>'
+        : '<img class="media" src="' + data.url + '" alt="preview">') +
+      '<a class="dl" href="' + data.url + '" download target="_blank" rel="noopener">⬇️ Download Karo</a>';
+  } catch (e) {
+    box.innerHTML = '<div class="error">' + e.message + '</div>';
+  }
+};
+</script>
+</body>
+</html>
