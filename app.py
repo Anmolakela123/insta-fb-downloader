@@ -19,13 +19,13 @@ import yt_dlp
 app = Flask(__name__)
 CORS(app)
 
-# Simple rate limit: ek IP se 30 request / ghanta
+# Simple rate limit: ek IP se 50 request / ghanta
 _hits = defaultdict(list)
 
 def rate_limited(ip):
     now = time.time()
     _hits[ip] = [t for t in _hits[ip] if now - t < 3600]
-    if len(_hits[ip]) >= 30:
+    if len(_hits[ip]) >= 50:
         return True
     _hits[ip].append(now)
     return False
