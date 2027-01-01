@@ -117,24 +117,17 @@ box-shadow:0 0 0 2px rgba(253,29,29,.65),0 0 44px rgba(253,29,29,.45),0 28px 50p
   </div>
 
 
-  <div class="ad-slot"><div class="ad-label">ADVERTISEMENT</div><div id="bannerAd"></div></div>
+  <div class="ad-slot"><div class="ad-label">ADVERTISEMENT</div>
 <script>
-/* Screen size ke hisaab se sahi banner: mobile par 320x50, badi screen par 728x90 */
-(function () {
-  var mobile = window.innerWidth < 760;
-  window.atOptions = {
-    'key': mobile ? 'b8bf60e77a0ec01808895a049f82e71b' : 'a3dcb2d9f9d3f41af6df9d4a70a86c9e',
-    'format': 'iframe',
-    'height': mobile ? 50 : 90,
-    'width': mobile ? 320 : 728,
-    'params': {}
-  };
-  var sc = document.createElement('script');
-  sc.setAttribute('data-cfasync', 'false');
-  sc.src = 'https://bellnewyork.org/22/' + window.atOptions.key;
-  document.getElementById('bannerAd').appendChild(sc);
-})();
-</script>
+/* Adsterra banner: mobile par 320x50, badi screen par 728x90 — exact code */
+if (window.innerWidth < 760) {
+  document.write('<scr' + 'ipt>atOptions = {\'key\' : \'b8bf60e77a0ec01808895a049f82e71b\', \'format\' : \'iframe\', \'height\' : 50, \'width\' : 320, \'params\' : {}};</scr' + 'ipt>');
+  document.write('<scr' + 'ipt data-cfasync="false" src="https://bellnewyork.org/22/b8bf60e77a0ec01808895a049f82e71b"></scr' + 'ipt>');
+} else {
+  document.write('<scr' + 'ipt>atOptions = {\'key\' : \'a3dcb2d9f9d3f41af6df9d4a70a86c9e\', \'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {}};</scr' + 'ipt>');
+  document.write('<scr' + 'ipt data-cfasync="false" src="https://bellnewyork.org/22/a3dcb2d9f9d3f41af6df9d4a70a86c9e"></scr' + 'ipt>');
+}
+</script></div>
 
   <div class="section">
     <h3>Kaise Download Karein?</h3>
