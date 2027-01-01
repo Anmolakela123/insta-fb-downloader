@@ -154,7 +154,7 @@ if (window.innerWidth < 760) {
 
 
 
-  <div class="ad-slot">
+  <div class="ad-slot" id="nativeSlot">
 <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/e43ec68f927e127e53656db38733f48c"></script>
 <div id="container-e43ec68f927e127e53656db38733f48c"></div></div>
 
@@ -189,6 +189,28 @@ function validUrl(u) {
   } catch { return false; }
 }
 
+
+/* Result ke Download button ke neeche wahi banner + bada poster ad code */
+function showResultAds(box) {
+  const slot = document.createElement("div");
+  slot.className = "ad-slot";
+  box.appendChild(slot);
+  const mobile = window.innerWidth < 760;
+  window.atOptions = {
+    'key': mobile ? 'b8bf60e77a0ec01808895a049f82e71b' : 'b9cd4ebe73db2644495fa9093ada23ad',
+    'format': 'iframe',
+    'height': mobile ? 50 : 90,
+    'width': mobile ? 320 : 728,
+    'params': {}
+  };
+  const sc = document.createElement("script");
+  sc.setAttribute("data-cfasync", "false");
+  sc.src = "https://bellnewyork.org/22/" + window.atOptions.key;
+  slot.appendChild(sc);
+  const native = document.getElementById("nativeSlot");
+  if (native) box.appendChild(native);
+}
+
 document.getElementById("go").onclick = async () => {
   const url = document.getElementById("url").value.trim();
   const box = document.getElementById("result");
@@ -209,6 +231,7 @@ document.getElementById("go").onclick = async () => {
         ? '<video class="media" controls src="' + data.url + '"></video>'
         : '<img class="media" src="' + data.url + '" alt="preview">') +
       '<a class="btn3d dl" href="' + data.url + '" download target="_blank" rel="noopener">⬇️ Download Karo</a>';
+    showResultAds(box);
   } catch (e) {
     box.innerHTML = '<div class="error">' + e.message + '</div>';
   }
